@@ -51,8 +51,9 @@ svg.symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
 .site-header { position: sticky; top: 0; z-index: 8; background: #101113f0; border-bottom: 1px solid #292a2c; backdrop-filter: blur(16px); }
 .header-row { display: flex; align-items: center; min-height: 74px; gap: 28px; justify-content: space-between; }
 .brand { display: inline-flex; gap: 10px; align-items: center; width: fit-content; flex: 0 0 auto; line-height: 1.1; }
-.brand-mark { position: relative; display: block; width: 29px; height: 40px; overflow: hidden; }
-.brand-mark img { position: absolute; width: auto; max-width: none; height: 40px; }
+/* Exact Everpower logo image (shield + wordmark), no created text. */
+.brand-mark { display: block; height: 46px; }
+.brand-mark img { display: block; width: auto; height: 46px; }
 .brand strong { display: block; color: var(--ink); font: 700 1.03rem/1.1 var(--display); letter-spacing: -.02em; }
 .brand small { display: block; margin-top: 4px; color: var(--muted); font-size: .75rem; }
 #navigation { display: flex; gap: clamp(18px, 2.35vw, 37px); align-items: center; }
@@ -212,7 +213,10 @@ html:not(.js) :is(.inquiry,.assistant-trigger) { display: none; }
 .footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding-block: 22px; padding-right: 64px; border-top: 1px solid var(--line); }
 .footer-bottom p { color: var(--muted); font-size: .87rem; }
 /* Chatbot stays above every section while scrolling */
-.assistant-trigger { position: fixed; z-index: 999; right: 17px; bottom: 17px; width: 48px; height: 48px; border-radius: 50%; color: #15130a; background: var(--gold); box-shadow: 0 6px 21px #0007; }
+/* Chatbot: Everpower thunder shield + small label, gentle on content. */
+.assistant-trigger { position: fixed; z-index: 999; right: 17px; bottom: 17px; display: inline-flex; align-items: center; gap: 7px; height: 44px; padding: 6px 14px 6px 9px; border-radius: 999px; color: var(--ink); background: #17191bf2; border: 1px solid #ffd44766; box-shadow: 0 6px 21px #0007; }
+.assistant-trigger img { width: 24px; height: 27px; object-fit: contain; }
+.assistant-label { font-size: .78rem; font-weight: 600; white-space: nowrap; }
 .assistant-trigger[aria-expanded="true"] { border-color: #17191b; }
 .assistant-trigger svg { width: 23px; height: 23px; }
 .assistant { z-index: 1000; position: fixed; right: 17px; bottom: 77px; width: min(360px,calc(100% - 34px)); max-height: min(480px,calc(100dvh - 100px)); overflow: auto; background: #17191b; border: 1px solid #5e5336; border-radius: 8px; box-shadow: 0 20px 65px #000a; }
@@ -299,7 +303,8 @@ html:not(.js) :is(.inquiry,.assistant-trigger) { display: none; }
   .button { min-height: 47px; padding-inline: 13px; }
   .service-list { grid-template-columns: minmax(0, 1fr); }
   .fields { grid-template-columns: 1fr; gap: 12px; }
-  .assistant-trigger { width: 44px; height: 44px; right: 11px; bottom: 11px; }
+  .assistant-trigger { height: 42px; right: 11px; bottom: 11px; padding: 5px 12px 5px 8px; }
+  .brand-mark, .brand-mark img { height: 38px; }
   .footer-grid { grid-template-columns: 1fr; gap: 34px; }
   .footer-bottom { flex-wrap: wrap; }
 }
