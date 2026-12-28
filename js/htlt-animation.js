@@ -22,7 +22,7 @@ function shade(hex,f){const n=parseInt(hex.slice(1),16);return `rgb(${Math.min(2
 function line(x1,y1,x2,y2,col,w){g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.strokeStyle=col;g.lineWidth=w;g.lineCap='round';g.stroke()}
 function pulse(x1,y1,x2,y2,t,col){const u=(t*.45)%1,x=x1+(x2-x1)*u,y=y1+(y2-y1)*u;const gr=g.createRadialGradient(x,y,0,x,y,16);gr.addColorStop(0,col);gr.addColorStop(1,'transparent');g.fillStyle=gr;g.fillRect(x-16,y-16,32,32);g.beginPath();g.arc(x,y,3,0,7);g.fillStyle='#fff3cf';g.fill()}
 function glow(x,y,r,col){const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,col);gr.addColorStop(1,'transparent');g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2)}
-function tr(key,en){return (typeof language!=='undefined'&&language!=='en'&&typeof copy!=='undefined'&&copy[key])?copy[key][language==='ta'?0:1]:en}
+function trLabel(key,en){return (typeof language!=='undefined'&&language!=='en'&&typeof copy!=='undefined'&&copy[key])?copy[key][language==='ta'?0:1]:en}
 function label(x,y,text,col){g.fillStyle=col||'#a9a9a1';g.font='600 11px Inter,system-ui,sans-serif';g.textAlign='center';g.fillText(text,x,y)}
 function draw(t,flow){flow=flow===undefined?t:flow;
  const w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
@@ -78,7 +78,7 @@ function draw(t,flow){flow=flow===undefined?t:flow;
  g.strokeStyle=ht>.2?'#c9a84c':'#45484d';g.lineWidth=2.5;
  for(const [dx,ex,ey] of[[-52,276,298],[0,310,298],[52,344,298]]){g.beginPath();g.moveTo(px+dx,184);g.quadraticCurveTo((px+dx+ex)/2,(184+ey)/2+22,ex,ey);g.stroke()}
  if(ht>0)pulse(px,184,310,298,flow,'rgba(243,217,139,.55)');
- label(px,568,tr('htltLabelHt','HT SUPPLY'),ht>.5?'#e8cb84':'#a9a9a1');
+ label(px,568,trLabel('htltLabelHt','HT SUPPLY'),ht>.5?'#e8cb84':'#a9a9a1');
  // transformer
  const tx=252,ty=346,bx=462,by=325;
  // plinth + wheels
@@ -111,7 +111,7 @@ function draw(t,flow){flow=flow===undefined?t:flow;
  line(tx+8,ty+118,tx-26,ty+150,tr>.6?'#9fd7ad':'#45484d',3);
  g.fillStyle='#1e2023';g.fillRect(tx-44,ty+148,36,10);g.strokeStyle=tr>.6?'#9fd7ad':'#45484d';g.strokeRect(tx-44,ty+148,36,10);
  if(tr>0)glow(tx+65,ty+60,100,`rgba(232,201,106,${.16*tr})`);
- label(tx+72,568,tr('htltLabelTransformer','TRANSFORMER'),tr>.5?'#e8cb84':'#a9a9a1');
+ label(tx+72,568,trLabel('htltLabelTransformer','TRANSFORMER'),tr>.5?'#e8cb84':'#a9a9a1');
  // cable trench transformer -> panel
  // LT cable: transformer side -> trench -> panel bottom, 3 cores
  for(let core=0;core<3;core++){const off=core*7-7;
@@ -146,7 +146,7 @@ function draw(t,flow){flow=flow===undefined?t:flow;
   for(let v=0;v<4;v++)line(x+12,by+142+v*5,x+40,by+142+v*5,'#17181b',2.4);
   // busbar glow on top
   if(on)glow(x+26,by-4,30,'rgba(232,201,106,.30)')}
- label(bx+95,568,tr('htltLabelLtPanels','LT PANEL BOARDS'),panel>.5?'#e8cb84':'#a9a9a1');
+ label(bx+95,568,trLabel('htltLabelLtPanels','LT PANEL BOARDS'),panel>.5?'#e8cb84':'#a9a9a1');
  // building riser + floors
  const gx=718,gy=490,fh=62;
  g.beginPath();g.moveTo(bx+186,by+140);g.quadraticCurveTo(bx+220,by+162,gx-16,gy-8);g.strokeStyle=riser>.1?'#c9a84c':'#45484d';g.lineWidth=4;g.stroke();
@@ -186,7 +186,7 @@ function draw(t,flow){flow=flow===undefined?t:flow;
  if(riser>.1)glow(gx+70,gy-22,36,'rgba(243,217,139,.35)');
  line(gx+8,gy,gx+8,gy-6*fh,riser>.1?'#e8cb84':'#45484d',3);
  if(riser>0&&riser<1)pulse(gx+8,gy,gx+8,gy-6*fh*riser,t,'rgba(243,217,139,.6)');
- label(gx+78,568,tr('htltLabelBuilding','BUILDING'),riser>.8?'#e8cb84':'#a9a9a1');
+ label(gx+78,568,trLabel('htltLabelBuilding','BUILDING'),riser>.8?'#e8cb84':'#a9a9a1');
  g.restore();
  const key=t<1.1?'htltStatusHt':t<2.1?'htltStatusTransformer':t<3?'htltStatusLt':t<4.6?'htltStatusFloors':'htltStatusBuilding';
  const en={htltStatusHt:'HT SUPPLY',htltStatusTransformer:'TRANSFORMER ENERGIZED',htltStatusLt:'LT DISTRIBUTION',htltStatusFloors:'FLOORS ENERGIZING',htltStatusBuilding:'BUILDING ENERGIZED ✓'}[key];
