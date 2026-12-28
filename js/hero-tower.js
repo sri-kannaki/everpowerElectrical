@@ -16,7 +16,7 @@
   const toggle = figure.querySelector('.tower-toggle');
   const [expandLabel, assembleLabel] = toggle.children;
   const labels = [...scene.querySelectorAll('.tower-scene ol li')];
-  const labelTexts = labels.map(label => label.textContent);
+  // Label text is read fresh in drawFrame so language changes show without a reload.
   const roofIndex = labels.length - 1;
   const residentialIndex = roofIndex - 1;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -545,7 +545,7 @@
         context.fillText(index === 0 ? 'B1' : index === roofIndex ? 'RF' : '0' + index, labelX, y - 5);
         context.fillStyle = '#d5dcd3';
         context.font = '11px Inter, Arial, sans-serif';
-        context.fillText(labelTexts[index], labelX, y + 9, w - labelX - 3);
+        context.fillText(labels[index].textContent, labelX, y + 9, w - labelX - 3);
       }
       context.globalAlpha = 1;
     });
